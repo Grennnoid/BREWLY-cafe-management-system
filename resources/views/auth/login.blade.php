@@ -57,29 +57,6 @@
             </button>
         </form>
 
-        <!-- Quick Demo Login Section for Easy Review -->
-        <div class="mt-8 pt-6 border-t border-stone-200">
-            <p class="text-xs text-center font-bold text-stone-500 uppercase tracking-wider mb-3">⚡ Quick Demo Login (1-Klik)</p>
-            <div class="grid grid-cols-3 gap-2">
-                <a href="{{ route('login.quick', 'admin') }}" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 transition text-center group">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 mb-1 group-hover:scale-110 transition-transform"></i>
-                    <span class="text-xs font-bold">Admin</span>
-                </a>
-
-                <a href="{{ route('login.quick', 'cashier') }}" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 transition text-center group">
-                    <i data-lucide="receipt" class="w-4 h-4 text-amber-600 mb-1 group-hover:scale-110 transition-transform"></i>
-                    <span class="text-xs font-bold">Kasir</span>
-                </a>
-
-                <a href="{{ route('login.quick', 'kitchen') }}" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 transition text-center group">
-                    <i data-lucide="chef-hat" class="w-4 h-4 text-blue-600 mb-1 group-hover:scale-110 transition-transform"></i>
-                    <span class="text-xs font-bold">Dapur</span>
-                </a>
-            </div>
-            <p class="text-[11px] text-stone-400 text-center mt-3">Akun bawaan default: password <code>password123</code></p>
-        </div>
-
     </div>
 </div>
 @endsection
-

@@ -41,20 +41,6 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    public function quickLogin($role)
-    {
-        $role = strtoupper($role);
-        $staff = Staff::where('role', $role)->where('is_active', true)->first();
-
-        if ($staff) {
-            Auth::login($staff);
-            request()->session()->regenerate();
-            return $this->redirectBasedOnRole($staff);
-        }
-
-        return redirect()->route('login')->with('error', "Staf dengan role {$role} tidak ditemukan.");
-    }
-
     public function logout(Request $request)
     {
         Auth::logout();
@@ -74,4 +60,3 @@ class AuthController extends Controller
         };
     }
 }
-

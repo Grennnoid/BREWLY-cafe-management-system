@@ -153,11 +153,6 @@
                                 </form>
                             </div>
                         </div>
-                    @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-sm font-medium transition shadow-sm">
-                            <i data-lucide="lock" class="w-4 h-4"></i>
-                            <span>Staf Login</span>
-                        </a>
                     @endauth
                 </div>
             </div>
@@ -222,4 +217,3 @@
     @stack('scripts')
 </body>
 </html>
-

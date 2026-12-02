@@ -32,7 +32,6 @@ Route::get('/order/receipt/{id}', [CustomerController::class, 'receipt'])->name(
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-Route::get('/login/quick/{role}', [AuthController::class, 'quickLogin'])->name('login.quick');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Kasir (Cashier) Routes
