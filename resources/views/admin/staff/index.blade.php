@@ -66,7 +66,7 @@
                             <td class="py-3.5 px-4">
                                 <form action="{{ route('admin.staff.toggle', $staff->staff_id) }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase transition {{ $staff->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100' : 'bg-red-50 text-red-700 border border-red-300 hover:bg-red-100' }}"
+                                    <button type="submit" {{ $staff->staff_id === auth()->id() ? 'disabled' : '' }} class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase transition {{ $staff->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100' : 'bg-red-50 text-red-700 border border-red-300 hover:bg-red-100' }} {{ $staff->staff_id === auth()->id() ? 'opacity-60 cursor-not-allowed' : '' }}"
                                             title="Klik untuk ubah status aktif">
                                         {{ $staff->is_active ? '● Aktif' : '○ Non-Aktif' }}
                                     </button>
@@ -196,7 +196,7 @@
 
                     <div>
                         <label class="block font-bold text-stone-700 mb-1">Role / Peran</label>
-                        <select name="role" x-model="activeStaff.role" class="w-full px-3 py-2 rounded-xl border border-stone-300 font-bold">
+                        <select name="role" x-model="activeStaff.role" :disabled="Number(activeStaff.staff_id) === {{ (int) auth()->id() }}" class="w-full px-3 py-2 rounded-xl border border-stone-300 font-bold disabled:bg-stone-100 disabled:text-stone-500">
                             <option value="ADMIN">ADMIN</option>
                             <option value="CASHIER">CASHIER</option>
                             <option value="KITCHEN">KITCHEN</option>
@@ -204,7 +204,7 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <input type="checkbox" name="is_active" id="is_active_edit" value="1" :checked="activeStaff.is_active" class="accent-brand-700 rounded">
+                        <input type="checkbox" name="is_active" id="is_active_edit" value="1" :checked="activeStaff.is_active" :disabled="Number(activeStaff.staff_id) === {{ (int) auth()->id() }}" class="accent-brand-700 rounded disabled:opacity-60">
                         <label for="is_active_edit" class="font-bold text-stone-700">Status Akun Aktif</label>
                     </div>
 

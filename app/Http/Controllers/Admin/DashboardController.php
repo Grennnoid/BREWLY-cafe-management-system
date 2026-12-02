@@ -26,7 +26,7 @@ class DashboardController extends Controller
         $activeOrders = Order::whereIn('status', ['PENDING', 'ACCEPTED', 'PREPARING', 'READY'])->count();
         $completedOrders = Order::where('status', 'COMPLETED')->count();
 
-        $totalStaff = Staff::count();
+        $totalStaff = Staff::where('is_active', true)->count();
         $totalMenus = Menu::count();
         
         $totalTables = CafeTable::count();

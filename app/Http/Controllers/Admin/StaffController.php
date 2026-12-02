@@ -43,6 +43,11 @@ class StaffController extends Controller
     {
         $staff = Staff::findOrFail($id);
 
+        if ($staff->staff_id === auth()->id()
+            && ($request->input('role') !== 'ADMIN' || !$request->boolean('is_active'))) {
+            return back()->with('error', 'Anda tidak dapat menonaktifkan akun sendiri atau mengubah role sendiri dari ADMIN.');
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:staff,email,' . $id . ',staff_id',
@@ -70,6 +75,11 @@ class StaffController extends Controller
     public function toggleActive($id)
     {
         $staff = Staff::findOrFail($id);
+
+        if ($staff->staff_id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
+        }
+
         $staff->is_active = !$staff->is_active;
         $staff->save();
 
